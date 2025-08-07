@@ -1,0 +1,25 @@
+// ER Diagram
+digraph {
+	rankdir=LR
+	dept_mast [label="dept_mast|dept_id|dept_name" shape=record]
+	branch_mast [label="branch_mast|branch_id|branch_name|location" shape=record]
+	emp_mast [label="emp_mast|emp_id|emp_name|dept_id|branch_id|euin_no" shape=record]
+	cust_mast [label="cust_mast|cust_id|cust_name|dob|address|phone" shape=record]
+	acct_mast [label="acct_mast|acct_id|cust_id|branch_id|acct_type|open_date|balance" shape=record]
+	txn_hist [label="txn_hist|txn_id|acct_id|txn_date|amount|txn_type|description" shape=record]
+	card_mast [label="card_mast|card_id|acct_id|card_type|issue_date|expiry_date|status" shape=record]
+	loan_mast [label="loan_mast|loan_id|cust_id|branch_id|amount|issue_date|status" shape=record]
+	amc_mast [label="amc_mast|amc_id|amc_name" shape=record]
+	amc_bank_dtl [label="amc_bank_dtl|amc_bank_id|amc_id|bank_name|account_no|ifsc_code" shape=record]
+	euin_mast [label="euin_mast|euin_no|emp_id|issue_date" shape=record]
+	emp_mast -> branch_mast [label="branch_id→branch_id"]
+	emp_mast -> dept_mast [label="dept_id→dept_id"]
+	acct_mast -> branch_mast [label="branch_id→branch_id"]
+	acct_mast -> cust_mast [label="cust_id→cust_id"]
+	txn_hist -> acct_mast [label="acct_id→acct_id"]
+	card_mast -> acct_mast [label="acct_id→acct_id"]
+	loan_mast -> branch_mast [label="branch_id→branch_id"]
+	loan_mast -> cust_mast [label="cust_id→cust_id"]
+	amc_bank_dtl -> amc_mast [label="amc_id→amc_id"]
+	euin_mast -> emp_mast [label="emp_id→emp_id"]
+}
